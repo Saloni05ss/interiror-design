@@ -18,9 +18,36 @@ body{
   text-align: center;
   backdrop-filter: blur(5px);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  box-sizing: border-box;
 }
 
 #instructionsText {
   background-color: rgba(0, 0, 0, 0.5);
   padding: 10px 20px;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 480px) {
+  #loadingText {
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+  
+  #instructionsText {
+    padding: 8px 16px;
+    border-radius: 8px;
+    bottom: 15px;
+  }
+}
+
+/* Tablet-specific styles */
+@media (max-width: 768px) {
+  #loadingText {
+    padding: 14px 22px;
+  }
+  
+  #instructionsText {
+    padding: 9px 18px;
+    bottom: 18px;
+  }
 }

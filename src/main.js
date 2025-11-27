@@ -243,34 +243,63 @@ import { gsap } from 'gsap';
 
 let canvas = document.getElementById('canvas');
 
+// Function to check screen size and set appropriate text size
+function getResponsiveFontSize() {
+  const width = window.innerWidth;
+  if (width <= 480) {
+    return { loading: '18px', instructions: '14px' };
+  } else if (width <= 768) {
+    return { loading: '20px', instructions: '16px' };
+  } else {
+    return { loading: '24px', instructions: '18px' };
+  }
+}
+
+// Function to update text sizes
+function updateTextSizes() {
+  const sizes = getResponsiveFontSize();
+  loadingText.style.fontSize = sizes.loading;
+  instructionsText.style.fontSize = sizes.instructions;
+}
+
 // Create loading text element
 const loadingText = document.createElement('div');
 loadingText.id = 'loadingText';
-loadingText.textContent = 'Please wait for few moments... It may take some more times...';
+loadingText.textContent = 'Please wait for few moments...';
 loadingText.style.position = 'absolute';
 loadingText.style.top = '50%';
 loadingText.style.left = '50%';
 loadingText.style.transform = 'translate(-50%, -50%)';
 loadingText.style.color = 'white';
-loadingText.style.fontSize = '24px';
 loadingText.style.fontFamily = 'Arial, sans-serif';
 loadingText.style.zIndex = '1000';
-document.body.appendChild(loadingText);
+loadingText.style.textAlign = 'center';
+loadingText.style.padding = '15px 25px';
+loadingText.style.maxWidth = '90%'; // Prevent text from overflowing on small screens
+loadingText.style.wordWrap = 'break-word';
 
 // Create instructions text element (hidden initially)
 const instructionsText = document.createElement('div');
 instructionsText.id = 'instructionsText';
-instructionsText.textContent = 'You can move by mouse or finger to see the model... But wait till animation get stopped...';
+instructionsText.textContent = 'You can move by mouse or finger to see the model.. But wait till it stop';
 instructionsText.style.position = 'absolute';
 instructionsText.style.bottom = '20px';
 instructionsText.style.left = '50%';
 instructionsText.style.transform = 'translateX(-50%)';
 instructionsText.style.color = 'white';
-instructionsText.style.fontSize = '18px';
 instructionsText.style.fontFamily = 'Arial, sans-serif';
 instructionsText.style.zIndex = '1000';
 instructionsText.style.opacity = '0';
 instructionsText.style.transition = 'opacity 1s ease-in-out';
+instructionsText.style.textAlign = 'center';
+instructionsText.style.padding = '10px 20px';
+instructionsText.style.maxWidth = '900%'; // Prevent text from overflowing on small screens
+instructionsText.style.wordWrap = 'break-word';
+
+// Set initial font sizes
+updateTextSizes();
+
+document.body.appendChild(loadingText);
 document.body.appendChild(instructionsText);
 
 // Create the scene
@@ -409,6 +438,9 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  
+  // Update text sizes when window is resized
+  updateTextSizes();
 });
 
 renderer.render(scene, camera);
