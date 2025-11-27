@@ -10,3 +10,17 @@ body{
   margin: none;
   padding: none;
 }
+
+#loadingText, #instructionsText {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 15px 25px;
+  border-radius: 10px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#instructionsText {
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+}
